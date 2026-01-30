@@ -1,0 +1,9 @@
+sudo: required
+services:
+  - docker
+
+before_install: 
+  - docker build -t N2736/docker-react -f Docerfile.dev .
+
+script: 
+  - docker run -e CI=true N2736/docker-react npm run test
